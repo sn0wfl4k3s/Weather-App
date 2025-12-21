@@ -36,7 +36,15 @@ function App() {
           />
         )}
 
-        {weather.loading ? <WeatherDetailsSkeleton /> : <WeatherDetails temperature={weather.temperature} />}
+        {weather.loading ? <WeatherDetailsSkeleton /> : (
+          <WeatherDetails
+            temperature={weather.temperature}
+            precipitation={weather.precipitation}
+            precipitationProbability={weather.precipitationProbability}
+            windSpeed={weather.windSpeed}
+            windDirection={weather.windDirection}
+          />
+        )}
 
         {/* Forecast Section */}
         {weather.loading || forecastData.loading ? (
@@ -47,8 +55,8 @@ function App() {
 
         {/* Footer */}
         <div className="flex justify-between items-center text-[10px] text-gray-400 mt-1">
-          <span>Data from <a href="#" className="hover:underline">accuweather.com</a></span>
-          <button className="hover:underline">Share Feedback</button>
+          <span>Dados de <a href="#" className="hover:underline">accuweather.com</a></span>
+          <button className="hover:underline">Compartilhar Feedback</button>
         </div>
 
       </div>

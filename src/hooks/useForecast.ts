@@ -18,7 +18,7 @@ interface ForecastData {
 
 const getDayName = (dateString: string): string => {
     const date = new Date(dateString + "T00:00:00");
-    const days = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+    const days = ["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"];
     return days[date.getDay()];
 };
 
@@ -47,7 +47,7 @@ const useForecast = (latitude: number | null, longitude: number | null) => {
 
                 const forecast: ForecastDay[] = data.daily.time.map((date: string, index: number) => ({
                     date,
-                    dayName: getDayName(date),
+                    dayName: index === 0 ? "Hoje" : getDayName(date),
                     dayNumber: getDayNumber(date),
                     temperatureMax: Math.round(data.daily.temperature_2m_max[index]),
                     temperatureMin: Math.round(data.daily.temperature_2m_min[index]),
@@ -63,7 +63,7 @@ const useForecast = (latitude: number | null, longitude: number | null) => {
                 setForecastData((prev) => ({
                     ...prev,
                     loading: false,
-                    error: axios.isAxiosError(err) ? err.message : "An error occurred",
+                    error: axios.isAxiosError(err) ? err.message : "Ocorreu um erro",
                 }));
             }
         };

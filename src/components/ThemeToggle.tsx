@@ -8,7 +8,7 @@ const ThemeToggle = () => {
         <button
             onClick={toggleTheme}
             className="p-2 rounded-full hover:bg-gray-200 dark:hover:bg-gray-800 transition-colors"
-            title={isDark ? "Switch to light mode" : "Switch to dark mode"}
+            title={isDark ? "Mudar para modo claro" : "Mudar para modo escuro"}
         >
             {isDark ? (
                 <MdLightMode className="text-yellow-400 text-xl" />

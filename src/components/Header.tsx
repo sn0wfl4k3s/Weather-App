@@ -13,6 +13,7 @@ interface HeaderProps {
         temperature: number | null;
         humidity: number | null;
         precipitation: number | null;
+        precipitationProbability: number | null;
         windSpeed: number | null;
         weatherCode: number | null;
     };
@@ -56,7 +57,7 @@ const Header = ({ location, weather, reverseLocation }: HeaderProps) => {
                 <h1 className="text-xl md:text-2xl font-semibold text-gray-800 dark:text-white transition-colors duration-300">
                     {locationLabel}
                     <span className="text-gray-400 dark:text-gray-500 font-normal ml-4 text-lg">
-                        {new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hour12: true })}
+                        {new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hour12: false })}
                     </span>
                 </h1>
                 {reverseLocation.error && (
@@ -82,9 +83,9 @@ const Header = ({ location, weather, reverseLocation }: HeaderProps) => {
             <div className="text-right flex flex-col items-end gap-2">
                 <ThemeToggle />
                 <div className="text-sm md:text-base text-gray-500 dark:text-gray-400 space-y-1 transition-colors duration-300">
-                    <p>Humidity: {weather.loading ? "--" : weather.humidity}%</p>
-                    <p>Precipitation: {weather.loading ? "--" : weather.precipitation}mm</p>
-                    <p>Wind: {weather.loading ? "--" : weather.windSpeed} km/h</p>
+                    <p>Umidade: {weather.loading ? "--" : weather.humidity}%</p>
+                    <p>Precipitação: {weather.loading ? "--" : weather.precipitationProbability}%</p>
+                    <p>Vento: {weather.loading ? "--" : weather.windSpeed} km/h</p>
                 </div>
             </div>
         </div>

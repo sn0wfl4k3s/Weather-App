@@ -13,7 +13,7 @@ const useGeolocation = () => {
     return {
       latitude: null,
       longitude: null,
-      error: isSupported ? null : "Geolocation is not supported by your browser",
+      error: isSupported ? null : "A geolocalização não é suportada pelo seu navegador",
       loading: isSupported,
     };
   });

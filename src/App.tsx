@@ -24,7 +24,7 @@ function App() {
       className={`flex items-center justify-center min-h-screen bg-cover bg-center bg-no-repeat px-4 py-2 transition-all duration-500 ${isDark ? 'bg-gray-950' : 'bg-[#87CEEB]'}`}
       style={{ backgroundImage: `url('/img/fundos/${backgroundImage}.jpg')` }}>
 
-      <div className="bg-white/95 dark:bg-gray-900/95 dark:text-gray-100 backdrop-blur-sm w-full max-w-4xl min-h-[600px] rounded-[2.5rem] shadow-2xl p-8 md:p-12 flex flex-col gap-8 relative transition-colors duration-300">
+      <div className="bg-white/95 dark:bg-gray-900/95 dark:text-gray-100 backdrop-blur-sm w-full max-w-4xl min-h-[600px] rounded-[2.5rem] shadow-2xl px-6 pt-6 md:px-9 md:pt-9 pb-2 md:pb-5 flex flex-col gap-8 relative transition-colors duration-300">
 
         {weather.loading ? (
           <HeaderSkeleton />
@@ -46,7 +46,7 @@ function App() {
         )}
 
         {/* Footer */}
-        <div className="flex justify-between items-center text-[10px] text-gray-400 mt-4">
+        <div className="flex justify-between items-center text-[10px] text-gray-400 mt-1">
           <span>Data from <a href="#" className="hover:underline">accuweather.com</a></span>
           <button className="hover:underline">Share Feedback</button>
         </div>

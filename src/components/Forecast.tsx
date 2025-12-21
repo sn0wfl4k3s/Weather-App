@@ -60,7 +60,7 @@ const getWeatherIcon = (weatherCode: number): React.ReactNode => {
 
 const Forecast = ({ forecast }: ForecastProps) => {
     return (
-        <div className="grid grid-cols-4 md:grid-cols-7 gap-3 mt-4">
+        <div className="grid grid-cols-4 md:grid-cols-7 gap-3 mt-2">
             {forecast.map((item, i) => (
                 <div key={i} className="flex flex-col items-center p-4 rounded-2xl border border-gray-300 dark:border-gray-700 hover:bg-gray-200 dark:hover:bg-gray-800 transition-all cursor-pointer">
                     <span className="text-xs font-semibold text-gray-600 dark:text-gray-400 mb-3">

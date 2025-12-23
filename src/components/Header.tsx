@@ -35,7 +35,7 @@ const Header = ({ location, weather, reverseLocation }: HeaderProps) => {
         return <WiCloud className="text-gray-400 text-7xl md:text-8xl" />;
     };
 
-    const placeParts = [reverseLocation.neighborhood, reverseLocation.city].filter(Boolean) as string[];
+    const placeParts = [reverseLocation.neighborhood, reverseLocation.city, reverseLocation.country].filter(Boolean) as string[];
     const placeLabel = placeParts.join(", ");
     const showPlaceLabel = placeLabel.length > 0;
 
@@ -51,13 +51,17 @@ const Header = ({ location, weather, reverseLocation }: HeaderProps) => {
                         ? placeLabel
                         : "Sua Localização";
 
+    const rawDiaDaSemana = new Date().toLocaleDateString('pt-BR', { weekday: 'long' });
+    const diaDaSemana = rawDiaDaSemana.charAt(0).toUpperCase() + rawDiaDaSemana.slice(1).replace("-feira", "-Feira");
+    const horaAtual = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hour12: true });
+
     return (
         <div className="flex justify-between items-start">
             <div>
                 <h1 className="text-xl md:text-2xl font-semibold text-gray-800 dark:text-white transition-colors duration-300">
                     {locationLabel}
                     <span className="text-gray-400 dark:text-gray-500 font-normal ml-4 text-lg">
-                        {new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hour12: false })}
+                        {diaDaSemana},&nbsp;{horaAtual}
                     </span>
                 </h1>
                 {reverseLocation.error && (

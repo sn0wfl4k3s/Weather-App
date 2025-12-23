@@ -33,14 +33,14 @@ const useWeather = (latitude: number | null, longitude: number | null) => {
             setWeather((prev) => ({ ...prev, loading: true, error: null }));
             try {
                 const response = await axios.get(
-                    `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,relative_humidity_2m,precipitation,weather_code,wind_speed_10m,wind_direction_10m&daily=precipitation_probability_max&timezone=auto&forecast_days=1`
+                    `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,relative_humidity_2m,precipitation,precipitation_probability,weather_code,wind_speed_10m,wind_direction_10m&daily=precipitation_probability_max&timezone=auto&forecast_days=1`
                 );
                 const data = response.data;
                 setWeather({
                     temperature: data.current.temperature_2m,
                     humidity: data.current.relative_humidity_2m,
                     precipitation: data.current.precipitation,
-                    precipitationProbability: data.daily.precipitation_probability_max[0],
+                    precipitationProbability: data.current.precipitation_probability ?? data.daily.precipitation_probability_max[0],
                     windSpeed: data.current.wind_speed_10m,
                     windDirection: data.current.wind_direction_10m,
                     weatherCode: data.current.weather_code,

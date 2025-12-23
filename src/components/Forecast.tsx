@@ -1,4 +1,4 @@
-import { WiRain, WiDaySunny, WiCloud, WiSnow, WiThunderstorm, WiFog, WiDayCloudy } from "react-icons/wi";
+import { WiRain, WiDaySunny, WiCloud, WiSnow, WiThunderstorm, WiFog, WiDayCloudy, WiRaindrop } from "react-icons/wi";
 import type { ForecastDay } from "../hooks/useForecast";
 
 interface ForecastProps {
@@ -70,6 +70,12 @@ const Forecast = ({ forecast }: ForecastProps) => {
                     <span className="text-xs font-bold text-gray-800 dark:text-gray-100">
                         {item.temperatureMax}° {item.temperatureMin}°
                     </span>
+                    <div className="flex items-center gap-1 mt-1">
+                        <WiRaindrop className="text-blue-300 text-sm" />
+                        <span className="text-[10px] text-blue-300 dark:text-blue-200 font-medium">
+                            {item.precipitationProbability}%
+                        </span>
+                    </div>
                 </div>
             ))}
         </div>

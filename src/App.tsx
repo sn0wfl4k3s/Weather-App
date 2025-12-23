@@ -9,6 +9,7 @@ import useWeather from "./hooks/useWeather";
 import useReverseGeolocation from "./hooks/useReverseGeolocation";
 import useWeatherBackground from "./hooks/useWeatherBackground";
 import useForecast from "./hooks/useForecast";
+import useAirQuality from "./hooks/useAirQuality";
 import { useTheme } from "./context/ThemeContext";
 
 function App() {
@@ -17,6 +18,7 @@ function App() {
   const weather = useWeather(location.latitude, location.longitude);
   const reverseLocation = useReverseGeolocation(location.latitude, location.longitude);
   const forecastData = useForecast(location.latitude, location.longitude);
+  const airQuality = useAirQuality(location.latitude, location.longitude);
   const backgroundImage = useWeatherBackground(weather.weatherCode);
 
   return (
@@ -36,13 +38,17 @@ function App() {
           />
         )}
 
-        {weather.loading ? <WeatherDetailsSkeleton /> : (
+        {weather.loading || airQuality.loading ? <WeatherDetailsSkeleton /> : (
           <WeatherDetails
             temperature={weather.temperature}
             precipitation={weather.precipitation}
             precipitationProbability={weather.precipitationProbability}
             windSpeed={weather.windSpeed}
             windDirection={weather.windDirection}
+            aqi={airQuality.aqi}
+            aqiDescription={airQuality.description}
+            aqiLongDescription={airQuality.longDescription}
+            aqiRecommendations={airQuality.recommendations}
           />
         )}
 

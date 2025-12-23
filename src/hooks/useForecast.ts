@@ -7,6 +7,7 @@ export interface ForecastDay {
     dayNumber: number;
     temperatureMax: number;
     temperatureMin: number;
+    precipitationProbability: number;
     weatherCode: number;
 }
 
@@ -41,7 +42,7 @@ const useForecast = (latitude: number | null, longitude: number | null) => {
             setForecastData((prev) => ({ ...prev, loading: true, error: null }));
             try {
                 const response = await axios.get(
-                    `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&daily=temperature_2m_max,temperature_2m_min,weather_code&timezone=auto&forecast_days=7`
+                    `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max,weather_code&timezone=auto&forecast_days=7`
                 );
                 const data = response.data;
 
@@ -51,6 +52,7 @@ const useForecast = (latitude: number | null, longitude: number | null) => {
                     dayNumber: getDayNumber(date),
                     temperatureMax: Math.round(data.daily.temperature_2m_max[index]),
                     temperatureMin: Math.round(data.daily.temperature_2m_min[index]),
+                    precipitationProbability: data.daily.precipitation_probability_max[index],
                     weatherCode: data.daily.weather_code[index],
                 }));
 

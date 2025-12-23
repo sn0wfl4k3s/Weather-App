@@ -4,6 +4,7 @@ import axios from "axios";
 export interface ReverseLocationState {
     city: string | null;
     neighborhood: string | null;
+    country: string | null;
     loading: boolean;
     error: string | null;
 }
@@ -11,6 +12,7 @@ export interface ReverseLocationState {
 const createInitialState = (): ReverseLocationState => ({
     city: null,
     neighborhood: null,
+    country: null,
     loading: false,
     error: null,
 });
@@ -46,14 +48,18 @@ const useReverseGeolocation = (latitude: number | null, longitude: number | null
 
                 const response = await axios.get("https://nominatim.openstreetmap.org/reverse", config);
                 const address = response.data?.address ?? {};
+                console.log(address);
                 const city =
                     address.city || address.town || address.village || address.municipality || address.county || null;
                 const neighborhood =
                     address.neighbourhood || address.suburb || address.hamlet || address.quarter || null;
+                const country = 
+                    address.country || null;
 
                 setReverseLocation({
                     city,
                     neighborhood,
+                    country,
                     loading: false,
                     error: null,
                 });
